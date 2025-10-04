@@ -15,7 +15,7 @@ import { Orientation } from '../types/orientation.enum';
     </svg:text>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  standalone: true
 })
 export class AxisLabelComponent implements OnChanges {
   @Input() orient: Orientation;

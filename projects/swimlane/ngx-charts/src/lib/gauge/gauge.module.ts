@@ -9,8 +9,16 @@ import { BarChartModule } from '../bar-chart/bar-chart.module';
 import { PercentGaugeComponent } from './percent-gauge/percent-gauge.component';
 
 @NgModule({
-  imports: [ChartCommonModule, PieChartModule, BarChartModule],
-  declarations: [LinearGaugeComponent, GaugeComponent, GaugeArcComponent, GaugeAxisComponent, PercentGaugeComponent],
+  imports: [
+    ChartCommonModule,
+    PieChartModule,
+    BarChartModule,
+    LinearGaugeComponent,
+    GaugeComponent,
+    GaugeArcComponent,
+    GaugeAxisComponent,
+    PercentGaugeComponent
+  ],
   exports: [LinearGaugeComponent, GaugeComponent, GaugeArcComponent, GaugeAxisComponent, PercentGaugeComponent]
 })
 export class GaugeModule {}

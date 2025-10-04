@@ -1,6 +1,7 @@
 import { Component, SimpleChanges, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 import { BarOrientation } from './types/bar-orientation.enum';
 import { ViewDimensions } from './types/view-dimension.interface';
+import { GridPanelComponent } from './grid-panel.component';
 
 interface GridPanel {
   class: ClassEnum;
@@ -33,7 +34,8 @@ enum ClassEnum {
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [GridPanelComponent],
+  standalone: true
 })
 export class GridPanelSeriesComponent implements OnChanges {
   gridPanels: GridPanel[];

@@ -21,7 +21,7 @@ import { Component, Input, OnChanges, ChangeDetectionStrategy, SimpleChanges, Vi
   styleUrls: ['./scale-legend.component.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  standalone: true
 })
 export class ScaleLegendComponent implements OnChanges {
   @Input() valueRange: number[];

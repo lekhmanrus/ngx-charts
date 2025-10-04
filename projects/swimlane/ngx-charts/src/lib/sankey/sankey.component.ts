@@ -19,6 +19,8 @@ import { StyleTypes } from '../common/tooltip/style.type';
 import { escapeLabel } from '../common/label.helper';
 import { id } from '../utils/id';
 import { TextAnchor } from '../common/types/text-anchor.enum';
+import { ChartComponent } from '../common/charts/chart.component';
+import { TooltipDirective } from '../common/tooltip/tooltip.directive';
 
 interface RectItem {
   fill: string;
@@ -119,7 +121,8 @@ interface RectItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['../common/base-chart.component.scss'],
   encapsulation: ViewEncapsulation.None,
-  standalone: false
+  imports: [ChartComponent, TooltipDirective],
+  standalone: true
 })
 export class SankeyComponent extends BaseChartComponent {
   @Input() showLabels: boolean = true;

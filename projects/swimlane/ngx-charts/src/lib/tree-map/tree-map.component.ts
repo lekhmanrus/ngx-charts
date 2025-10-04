@@ -16,6 +16,8 @@ import { ColorHelper } from '../common/color.helper';
 import { DataItem } from '../models/chart-data.model';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { ScaleType } from '../common/types/scale-type.enum';
+import { ChartComponent } from '../common/charts/chart.component';
+import { TreeMapCellSeriesComponent } from './tree-map-cell-series.component';
 
 @Component({
   selector: 'ngx-charts-tree-map',
@@ -41,7 +43,8 @@ import { ScaleType } from '../common/types/scale-type.enum';
   styleUrls: ['./tree-map.component.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [ChartComponent, TreeMapCellSeriesComponent],
+  standalone: true
 })
 export class TreeMapComponent extends BaseChartComponent {
   @Input() declare results: DataItem[];

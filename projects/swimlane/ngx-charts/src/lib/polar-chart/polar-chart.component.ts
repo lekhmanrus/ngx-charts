@@ -23,6 +23,11 @@ import { ScaleType } from '../common/types/scale-type.enum';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { Orientation } from '../common/types/orientation.enum';
 import { isPlatformServer } from '@angular/common';
+import { ChartComponent } from '../common/charts/chart.component';
+import { PieLabelComponent } from '../pie-chart/pie-label.component';
+import { YAxisComponent } from '../common/axes/y-axis.component';
+import { AxisLabelComponent } from '../common/axes/axis-label.component';
+import { PolarSeriesComponent } from './polar-series.component';
 
 const twoPI = 2 * Math.PI;
 
@@ -171,7 +176,8 @@ const twoPI = 2 * Math.PI;
       ])
     ])
   ],
-  standalone: false
+  imports: [ChartComponent, PieLabelComponent, YAxisComponent, AxisLabelComponent, PolarSeriesComponent],
+  standalone: true
 })
 export class PolarChartComponent extends BaseChartComponent implements OnInit {
   @Input() legend: boolean;

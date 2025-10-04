@@ -5,10 +5,14 @@ import { select } from 'd3-selection';
 import {
   BaseChartComponent,
   calculateViewDimensions,
+  ChartComponent,
   ColorHelper,
   id,
   ScaleType,
-  ViewDimensions
+  SeriesVerticalComponent,
+  ViewDimensions,
+  XAxisComponent,
+  YAxisComponent
 } from 'projects/swimlane/ngx-charts/src/public-api';
 
 @Component({
@@ -75,7 +79,8 @@ import {
   styleUrls: ['../../../../projects/swimlane/ngx-charts/src/lib/common/base-chart.component.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [ChartComponent, XAxisComponent, YAxisComponent, SeriesVerticalComponent],
+  standalone: true
 })
 export class TimelineFilterBarChartComponent extends BaseChartComponent {
   @Input() autoScale = false;

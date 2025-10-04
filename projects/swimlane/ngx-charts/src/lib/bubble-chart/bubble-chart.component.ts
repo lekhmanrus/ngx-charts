@@ -23,6 +23,10 @@ import { LegendOptions, LegendPosition } from '../common/types/legend.model';
 import { ScaleType } from '../common/types/scale-type.enum';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { isPlatformServer } from '@angular/common';
+import { ChartComponent } from '../common/charts/chart.component';
+import { XAxisComponent } from '../common/axes/x-axis.component';
+import { YAxisComponent } from '../common/axes/y-axis.component';
+import { BubbleSeriesComponent } from './bubble-series.component';
 
 @Component({
   selector: 'ngx-charts-bubble-chart',
@@ -162,7 +166,8 @@ import { isPlatformServer } from '@angular/common';
       ])
     ])
   ],
-  standalone: false
+  imports: [ChartComponent, XAxisComponent, YAxisComponent, BubbleSeriesComponent],
+  standalone: true
 })
 export class BubbleChartComponent extends BaseChartComponent {
   @Input() showGridLines: boolean = true;

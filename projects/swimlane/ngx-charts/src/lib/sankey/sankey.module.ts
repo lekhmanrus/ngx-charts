@@ -3,8 +3,7 @@ import { ChartCommonModule } from '../common/chart-common.module';
 import { SankeyComponent } from './sankey.component';
 
 @NgModule({
-  imports: [ChartCommonModule],
-  declarations: [SankeyComponent],
+  imports: [ChartCommonModule, SankeyComponent],
   exports: [SankeyComponent]
 })
 export class SankeyModule {}

@@ -8,9 +8,8 @@ import { TooltipService } from './tooltip.service';
 import { InjectionService } from './injection.service';
 
 @NgModule({
-  declarations: [TooltipContentComponent, TooltipDirective],
+  imports: [CommonModule, TooltipContentComponent, TooltipDirective],
   providers: [InjectionService, TooltipService],
-  exports: [TooltipContentComponent, TooltipDirective],
-  imports: [CommonModule]
+  exports: [TooltipContentComponent, TooltipDirective]
 })
 export class TooltipModule {}

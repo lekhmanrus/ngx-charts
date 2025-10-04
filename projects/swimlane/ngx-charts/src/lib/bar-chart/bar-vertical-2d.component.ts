@@ -22,6 +22,11 @@ import { ScaleType } from '../common/types/scale-type.enum';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { BarOrientation } from '../common/types/bar-orientation.enum';
 import { isPlatformServer } from '@angular/common';
+import { ChartComponent } from '../common/charts/chart.component';
+import { XAxisComponent } from '../common/axes/x-axis.component';
+import { YAxisComponent } from '../common/axes/y-axis.component';
+import { GridPanelSeriesComponent } from '../common/grid-panel-series.component';
+import { SeriesVerticalComponent } from './series-vertical.component';
 
 @Component({
   selector: 'ngx-charts-bar-vertical-2d',
@@ -154,7 +159,8 @@ import { isPlatformServer } from '@angular/common';
       ])
     ])
   ],
-  standalone: false
+  imports: [ChartComponent, GridPanelSeriesComponent, SeriesVerticalComponent, XAxisComponent, YAxisComponent],
+  standalone: true
 })
 export class BarVertical2DComponent extends BaseChartComponent {
   @Input() legend: boolean = false;

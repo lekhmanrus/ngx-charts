@@ -13,6 +13,8 @@ import { formatLabel, escapeLabel } from '../common/label.helper';
 import { DataItem, Series } from '../models/chart-data.model';
 import { PlacementTypes } from '../common/tooltip/position';
 import { StyleTypes } from '../common/tooltip/style.type';
+import { HeatMapCellComponent } from './heat-map-cell.component';
+import { TooltipDirective } from '../common/tooltip/tooltip.directive';
 
 interface Cell {
   cell: DataItem;
@@ -54,7 +56,8 @@ interface Cell {
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [HeatMapCellComponent, TooltipDirective],
+  standalone: true
 })
 export class HeatCellSeriesComponent implements OnChanges, OnInit {
   @Input() data;

@@ -4,8 +4,7 @@ import { BubbleChartComponent } from './bubble-chart.component';
 import { BubbleSeriesComponent } from './bubble-series.component';
 
 @NgModule({
-  imports: [ChartCommonModule],
-  declarations: [BubbleChartComponent, BubbleSeriesComponent],
+  imports: [ChartCommonModule, BubbleChartComponent, BubbleSeriesComponent],
   exports: [BubbleChartComponent, BubbleSeriesComponent]
 })
 export class BubbleChartModule {}

@@ -45,7 +45,7 @@ export interface PieData extends DefaultArcObject {
     ></svg:path>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  standalone: true
 })
 export class PieLabelComponent implements OnChanges {
   @Input() data: PieData;

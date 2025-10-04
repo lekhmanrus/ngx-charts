@@ -5,7 +5,7 @@ import { Output, EventEmitter, NgZone, Directive, ElementRef } from '@angular/co
  */
 @Directive({
   selector: 'visibility-observer',
-  standalone: false
+  standalone: true
 })
 export class VisibilityObserver {
   @Output() visible: EventEmitter<any> = new EventEmitter();

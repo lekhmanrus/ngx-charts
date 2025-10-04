@@ -18,6 +18,8 @@ import { isPlatformBrowser, isPlatformServer } from '@angular/common';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { BarOrientation } from '../common/types/bar-orientation.enum';
 import { ScaleType } from '../common/types/scale-type.enum';
+import { ChartComponent } from '../common/charts/chart.component';
+import { BarComponent } from '../bar-chart/bar.component';
 
 enum ElementType {
   Value = 'value',
@@ -106,7 +108,8 @@ enum ElementType {
   styleUrls: ['../common/base-chart.component.scss', './linear-gauge.component.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [ChartComponent, BarComponent],
+  standalone: true
 })
 export class LinearGaugeComponent extends BaseChartComponent implements AfterViewInit {
   @Input() min: number = 0;

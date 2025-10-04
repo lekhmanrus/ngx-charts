@@ -4,10 +4,11 @@ import { formatLabel } from '@swimlane/ngx-charts/common/label.helper';
 import { PlacementTypes } from '@swimlane/ngx-charts/common/tooltip/position/placement-type.enum';
 import { StyleTypes } from '@swimlane/ngx-charts/common/tooltip/style.type';
 import { BarOrientation } from '@swimlane/ngx-charts/common/types/bar-orientation.enum';
+import { BarComponent, TooltipDirective } from 'projects/swimlane/ngx-charts/src/public-api';
 
 @Component({
   // tslint:disable-next-line: component-selector
-  selector: 'g[ngx-combo-charts-series-vertical]',
+  selector: 'g[ngx-charts-combo-series-vertical]',
   template: `
     @for (bar of bars; track trackBy($index, bar)) {
       <svg:g
@@ -49,7 +50,8 @@ import { BarOrientation } from '@swimlane/ngx-charts/common/types/bar-orientatio
       ])
     ])
   ],
-  standalone: false
+  imports: [BarComponent, TooltipDirective],
+  standalone: true
 })
 export class ComboSeriesVerticalComponent implements OnChanges {
   @Input() dims;

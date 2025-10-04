@@ -21,6 +21,9 @@ import { BarOrientation } from './types/bar-orientation.enum';
 import { Gradient } from './types/gradient.interface';
 import { ScaleType } from './types/scale-type.enum';
 import { isPlatformServer } from '@angular/common';
+import { CircleComponent } from './circle.component';
+import { SvgLinearGradientComponent } from './svg-linear-gradient.component';
+import { TooltipDirective } from './tooltip/tooltip.directive';
 
 export enum SeriesType {
   Standard = 'standard',
@@ -115,7 +118,8 @@ export interface Circle {
       ])
     ])
   ],
-  standalone: false
+  imports: [CircleComponent, SvgLinearGradientComponent, TooltipDirective],
+  standalone: true
 })
 export class CircleSeriesComponent implements OnChanges, OnInit {
   @Input() data: Series;

@@ -71,7 +71,7 @@ import { VERDANA_FONT_WIDTHS_16_PX } from '../common/constants/font-widths';
     </svg:g>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  standalone: true
 })
 export class CardComponent implements OnChanges, OnDestroy, OnInit {
   @Input() color: string;

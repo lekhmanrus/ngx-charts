@@ -12,6 +12,7 @@ import { trimLabel } from '../trim-label.helper';
 import { formatLabel } from '../label.helper';
 import { DataItem, StringOrNumberOrDate } from '../../models/chart-data.model';
 import { ColorHelper } from '../color.helper';
+import { CountUpDirective } from '../count/count.directive';
 
 export interface AdvancedLegendItem {
   value: StringOrNumberOrDate;
@@ -84,7 +85,8 @@ export interface AdvancedLegendItem {
   styleUrls: ['./advanced-legend.component.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [CountUpDirective],
+  standalone: true
 })
 export class AdvancedLegendComponent implements OnChanges {
   @Input() width: number;

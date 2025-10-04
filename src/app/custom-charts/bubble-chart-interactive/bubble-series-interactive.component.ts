@@ -12,6 +12,7 @@ import { trigger, style, animate, transition } from '@angular/animations';
 import { formatLabel } from '@swimlane/ngx-charts/common/label.helper';
 import { PlacementTypes } from '@swimlane/ngx-charts/common/tooltip/position';
 import { StyleTypes } from '@swimlane/ngx-charts/common/tooltip/style.type';
+import { CircleComponent, TooltipDirective } from 'projects/swimlane/ngx-charts/src/public-api';
 
 @Component({
   // tslint:disable-next-line: component-selector
@@ -60,7 +61,8 @@ import { StyleTypes } from '@swimlane/ngx-charts/common/tooltip/style.type';
       ])
     ])
   ],
-  standalone: false
+  imports: [CircleComponent, TooltipDirective],
+  standalone: true
 })
 export class BubbleSeriesInteractiveComponent implements OnChanges {
   @Input() data;

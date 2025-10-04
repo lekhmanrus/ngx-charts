@@ -2,6 +2,7 @@ import { Component, Input, ViewEncapsulation, ChangeDetectionStrategy } from '@a
 
 import { BaseChartComponent } from '../../common/base-chart.component';
 import { calculateViewDimensions } from '../../common/view-dimensions.helper';
+import { ChartComponent } from '../../common/charts/chart.component';
 import { ColorHelper } from '../../common/color.helper';
 import { ViewDimensions } from '../../common/types/view-dimension.interface';
 import { ScaleType } from '../../common/types/scale-type.enum';
@@ -108,7 +109,8 @@ import { id } from '../../utils/id';
   styleUrls: ['../../common/base-chart.component.scss', './percent-gauge.component.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [ChartComponent],
+  standalone: true
 })
 export class PercentGaugeComponent extends BaseChartComponent {
   @Input() max: number = 100;

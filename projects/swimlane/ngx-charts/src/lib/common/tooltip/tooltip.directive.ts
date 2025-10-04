@@ -19,7 +19,7 @@ import { TooltipService } from './tooltip.service';
 
 @Directive({
   selector: '[ngx-tooltip]',
-  standalone: false
+  standalone: true
 })
 export class TooltipDirective implements OnDestroy {
   @Input() tooltipCssClass: string = '';

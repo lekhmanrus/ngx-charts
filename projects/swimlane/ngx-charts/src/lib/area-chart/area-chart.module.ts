@@ -6,8 +6,13 @@ import { AreaSeriesComponent } from './area-series.component';
 import { ChartCommonModule } from '../common/chart-common.module';
 
 @NgModule({
-  imports: [ChartCommonModule],
-  declarations: [AreaChartComponent, AreaChartNormalizedComponent, AreaChartStackedComponent, AreaSeriesComponent],
+  imports: [
+    ChartCommonModule,
+    AreaChartComponent,
+    AreaChartNormalizedComponent,
+    AreaChartStackedComponent,
+    AreaSeriesComponent
+  ],
   exports: [AreaChartComponent, AreaChartNormalizedComponent, AreaChartStackedComponent, AreaSeriesComponent]
 })
 export class AreaChartModule {}

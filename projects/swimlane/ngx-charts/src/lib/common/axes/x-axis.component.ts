@@ -12,6 +12,7 @@ import {
 import { XAxisTicksComponent } from './x-axis-ticks.component';
 import { Orientation } from '../types/orientation.enum';
 import { ViewDimensions } from '../types/view-dimension.interface';
+import { AxisLabelComponent } from './axis-label.component';
 
 @Component({
   selector: 'g[ngx-charts-x-axis]',
@@ -52,7 +53,8 @@ import { ViewDimensions } from '../types/view-dimension.interface';
     </svg:g>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [AxisLabelComponent, XAxisTicksComponent],
+  standalone: true
 })
 export class XAxisComponent implements OnChanges {
   @Input() xScale;

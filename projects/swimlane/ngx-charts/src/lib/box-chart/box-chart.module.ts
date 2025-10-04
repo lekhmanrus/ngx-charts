@@ -5,8 +5,7 @@ import { BoxSeriesComponent } from './box-series.component';
 import { BoxComponent } from './box.component';
 
 @NgModule({
-  imports: [ChartCommonModule],
-  declarations: [BoxChartComponent, BoxSeriesComponent, BoxComponent],
+  imports: [ChartCommonModule, BoxChartComponent, BoxSeriesComponent, BoxComponent],
   exports: [BoxChartComponent, BoxSeriesComponent, BoxComponent]
 })
 export class BoxChartModule {}

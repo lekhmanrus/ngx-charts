@@ -17,6 +17,10 @@ import { LegendOptions, LegendPosition } from '../common/types/legend.model';
 import { ScaleType } from '../common/types/scale-type.enum';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { select } from 'd3-selection';
+import { ChartComponent } from '../common/charts/chart.component';
+import { XAxisComponent } from '../common/axes/x-axis.component';
+import { YAxisComponent } from '../common/axes/y-axis.component';
+import { SeriesHorizontal } from './series-horizontal.component';
 
 @Component({
   selector: 'ngx-charts-bar-horizontal',
@@ -95,7 +99,8 @@ import { select } from 'd3-selection';
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['../common/base-chart.component.scss'],
   encapsulation: ViewEncapsulation.None,
-  standalone: false
+  imports: [ChartComponent, SeriesHorizontal, XAxisComponent, YAxisComponent],
+  standalone: true
 })
 export class BarHorizontalComponent extends BaseChartComponent {
   @Input() legend = false;

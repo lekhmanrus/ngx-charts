@@ -3,9 +3,10 @@ import { BaseChartComponent } from '../common/base-chart.component';
 import { calculateViewDimensions } from '../common/view-dimensions.helper';
 import { ColorHelper } from '../common/color.helper';
 import { gridLayout, gridSize } from '../common/grid-layout.helper';
-import { CardModel } from './card-series.component';
+import { CardModel, CardSeriesComponent } from './card-series.component';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { ScaleType } from '../common/types/scale-type.enum';
+import { ChartComponent } from '../common/charts/chart.component';
 
 @Component({
   selector: 'ngx-charts-number-card',
@@ -33,7 +34,8 @@ import { ScaleType } from '../common/types/scale-type.enum';
   styleUrls: ['../common/base-chart.component.scss', './card.component.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [ChartComponent, CardSeriesComponent],
+  standalone: true
 })
 export class NumberCardComponent extends BaseChartComponent {
   @Input() cardColor: string;

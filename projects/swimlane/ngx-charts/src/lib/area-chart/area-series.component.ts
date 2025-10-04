@@ -13,6 +13,7 @@ import { Gradient } from '../common/types/gradient.interface';
 import { ScaleType } from '../common/types/scale-type.enum';
 import { AreaChartSeries } from '../models/chart-data.model';
 import { sortLinear, sortByTime, sortByDomain } from '../utils/sort';
+import { AreaComponent } from '../common/area.component';
 
 @Component({
   selector: 'g[ngx-charts-area-series]',
@@ -33,7 +34,8 @@ import { sortLinear, sortByTime, sortByDomain } from '../utils/sort';
     />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [AreaComponent],
+  standalone: true
 })
 export class AreaSeriesComponent implements OnChanges {
   @Input() data: AreaChartSeries;

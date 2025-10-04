@@ -22,6 +22,10 @@ import { PlacementTypes } from '../common/tooltip/position';
 import { StyleTypes } from '../common/tooltip/style.type';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { ScaleType } from '../common/types/scale-type.enum';
+import { ChartComponent } from '../common/charts/chart.component';
+import { PieGridSeriesComponent } from './pie-grid-series.component';
+import { CountUpDirective } from '../common/count/count.directive';
+import { TooltipDirective } from '../common/tooltip/tooltip.directive';
 
 @Component({
   selector: 'ngx-charts-pie-grid',
@@ -93,7 +97,8 @@ import { ScaleType } from '../common/types/scale-type.enum';
   styleUrls: ['../common/base-chart.component.scss', './pie-grid.component.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [ChartComponent, PieGridSeriesComponent, CountUpDirective, TooltipDirective],
+  standalone: true
 })
 export class PieGridComponent extends BaseChartComponent {
   @Input() designatedTotal: number;

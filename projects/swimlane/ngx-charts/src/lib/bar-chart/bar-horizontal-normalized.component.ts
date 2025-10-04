@@ -23,6 +23,10 @@ import { ScaleType } from '../common/types/scale-type.enum';
 import { LegendOptions, LegendPosition } from '../common/types/legend.model';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { isPlatformServer } from '@angular/common';
+import { ChartComponent } from '../common/charts/chart.component';
+import { XAxisComponent } from '../common/axes/x-axis.component';
+import { YAxisComponent } from '../common/axes/y-axis.component';
+import { SeriesHorizontal } from './series-horizontal.component';
 
 @Component({
   selector: 'ngx-charts-bar-horizontal-normalized',
@@ -141,7 +145,8 @@ import { isPlatformServer } from '@angular/common';
       ])
     ])
   ],
-  standalone: false
+  imports: [ChartComponent, SeriesHorizontal, XAxisComponent, YAxisComponent],
+  standalone: true
 })
 export class BarHorizontalNormalizedComponent extends BaseChartComponent {
   @Input() legend: boolean = false;

@@ -16,10 +16,12 @@ import { scaleLinear } from 'd3-scale';
 import { BaseChartComponent } from '../common/base-chart.component';
 import { calculateViewDimensions } from '../common/view-dimensions.helper';
 import { ColorHelper } from '../common/color.helper';
-import { ArcItem } from './gauge-arc.component';
+import { ArcItem, GaugeArcComponent } from './gauge-arc.component';
 import { LegendOptions, LegendPosition } from '../common/types/legend.model';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { ScaleType } from '../common/types/scale-type.enum';
+import { ChartComponent } from '../common/charts/chart.component';
+import { GaugeAxisComponent } from './gauge-axis.component';
 
 interface Arcs {
   backgroundArc: ArcItem;
@@ -85,7 +87,8 @@ interface Arcs {
   styleUrls: ['../common/base-chart.component.scss', './gauge.component.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [ChartComponent, GaugeArcComponent, GaugeAxisComponent],
+  standalone: true
 })
 export class GaugeComponent extends BaseChartComponent implements AfterViewInit {
   @Input() legend: boolean = false;

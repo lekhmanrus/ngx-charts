@@ -24,7 +24,7 @@ import {
     />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  standalone: true
 })
 export class CircleComponent implements OnChanges {
   @Input() cx: number;

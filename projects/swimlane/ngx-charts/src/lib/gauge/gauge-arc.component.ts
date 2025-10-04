@@ -4,6 +4,8 @@ import { ColorHelper } from '../common/color.helper';
 import { DataItem } from '../models/chart-data.model';
 import { PlacementTypes } from '../common/tooltip/position';
 import { StyleTypes } from '../common/tooltip/style.type';
+import { PieArcComponent } from '../pie-chart/pie-arc.component';
+import { TooltipDirective } from '../common/tooltip/tooltip.directive';
 
 export interface ArcItem {
   data: DataItem;
@@ -51,7 +53,8 @@ export interface ArcItem {
     ></svg:g>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [PieArcComponent, TooltipDirective],
+  standalone: true
 })
 export class GaugeArcComponent {
   @Input() backgroundArc: ArcItem;

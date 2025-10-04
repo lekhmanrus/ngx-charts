@@ -15,7 +15,7 @@ import { Gradient } from './types/gradient.interface';
     </svg:radialGradient>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  standalone: true
 })
 export class SvgRadialGradientComponent implements OnChanges {
   @Input() color: string;

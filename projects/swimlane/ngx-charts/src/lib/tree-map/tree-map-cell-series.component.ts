@@ -14,6 +14,8 @@ import { DataItem } from '../models/chart-data.model';
 import { StyleTypes } from '../common/tooltip/style.type';
 import { PlacementTypes } from '../common/tooltip/position';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
+import { TreeMapCellComponent } from './tree-map-cell.component';
+import { TooltipDirective } from '../common/tooltip/tooltip.directive';
 
 interface TreeMapCell {
   data: DataItem;
@@ -56,7 +58,8 @@ interface TreeMapCell {
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [TreeMapCellComponent, TooltipDirective],
+  standalone: true
 })
 export class TreeMapCellSeriesComponent implements OnChanges {
   @Input() data: any; // type this

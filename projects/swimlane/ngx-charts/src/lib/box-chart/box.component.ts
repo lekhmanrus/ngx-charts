@@ -20,6 +20,7 @@ import { IBoxModel } from '../models/chart-data.model';
 import { IPoint, IVector2D } from '../models/coordinates.model';
 import { BarOrientation } from '../common/types/bar-orientation.enum';
 import { Gradient } from '../common/types/gradient.interface';
+import { SvgLinearGradientComponent } from '../common/svg-linear-gradient.component';
 
 type LineCoordinates = [IVector2D, IVector2D, IVector2D, IVector2D];
 
@@ -105,7 +106,8 @@ export function cloneLineCoordinates(original: LineCoordinates): LineCoordinates
     </svg:g>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [SvgLinearGradientComponent],
+  standalone: true
 })
 export class BoxComponent implements OnChanges {
   @Input() strokeColor: string;

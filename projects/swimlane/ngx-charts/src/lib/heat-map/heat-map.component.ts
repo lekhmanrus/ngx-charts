@@ -17,6 +17,10 @@ import { getScaleType } from '../common/domain.helper';
 import { LegendOptions, LegendPosition } from '../common/types/legend.model';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { ScaleType } from '../common/types/scale-type.enum';
+import { ChartComponent } from '../common/charts/chart.component';
+import { XAxisComponent } from '../common/axes/x-axis.component';
+import { YAxisComponent } from '../common/axes/y-axis.component';
+import { HeatCellSeriesComponent } from './heat-map-cell-series.component';
 
 interface RectItem {
   fill: string;
@@ -100,7 +104,8 @@ interface RectItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['../common/base-chart.component.scss'],
   encapsulation: ViewEncapsulation.None,
-  standalone: false
+  imports: [ChartComponent, XAxisComponent, YAxisComponent, HeatCellSeriesComponent],
+  standalone: true
 })
 export class HeatMapComponent extends BaseChartComponent {
   @Input() legend: boolean;

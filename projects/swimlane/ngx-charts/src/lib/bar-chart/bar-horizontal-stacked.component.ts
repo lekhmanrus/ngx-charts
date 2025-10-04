@@ -22,6 +22,10 @@ import { BarChartType } from './types/bar-chart-type.enum';
 import { LegendOptions, LegendPosition } from '../common/types/legend.model';
 import { ScaleType } from '../common/types/scale-type.enum';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
+import { ChartComponent } from '../common/charts/chart.component';
+import { XAxisComponent } from '../common/axes/x-axis.component';
+import { YAxisComponent } from '../common/axes/y-axis.component';
+import { SeriesHorizontal } from './series-horizontal.component';
 
 @Component({
   selector: 'ngx-charts-bar-horizontal-stacked',
@@ -147,7 +151,8 @@ import { ViewDimensions } from '../common/types/view-dimension.interface';
       ])
     ])
   ],
-  standalone: false
+  imports: [ChartComponent, SeriesHorizontal, XAxisComponent, YAxisComponent],
+  standalone: true
 })
 export class BarHorizontalStackedComponent extends BaseChartComponent {
   @Input() legend: boolean = false;

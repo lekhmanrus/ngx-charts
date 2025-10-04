@@ -1,4 +1,4 @@
-import { isPlatformBrowser } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {
   Component,
   Input,
@@ -98,7 +98,8 @@ import { roundedRect } from '../../common/shape.helper';
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [CommonModule],
+  standalone: true
 })
 export class XAxisTicksComponent implements OnChanges, AfterViewInit {
   @Input() scale;

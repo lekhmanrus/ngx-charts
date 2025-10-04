@@ -23,6 +23,11 @@ import { ScaleType } from '../common/types/scale-type.enum';
 import { LegendOptions, LegendPosition } from '../common/types/legend.model';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { BarOrientation } from '../common/types/bar-orientation.enum';
+import { ChartComponent } from '../common/charts/chart.component';
+import { XAxisComponent } from '../common/axes/x-axis.component';
+import { YAxisComponent } from '../common/axes/y-axis.component';
+import { SeriesHorizontal } from './series-horizontal.component';
+import { GridPanelSeriesComponent } from '../common/grid-panel-series.component';
 
 @Component({
   selector: 'ngx-charts-bar-horizontal-2d',
@@ -156,7 +161,8 @@ import { BarOrientation } from '../common/types/bar-orientation.enum';
       ])
     ])
   ],
-  standalone: false
+  imports: [ChartComponent, GridPanelSeriesComponent, SeriesHorizontal, XAxisComponent, YAxisComponent],
+  standalone: true
 })
 export class BarHorizontal2DComponent extends BaseChartComponent {
   @Input() legend: boolean = false;

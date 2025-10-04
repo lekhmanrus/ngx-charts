@@ -15,7 +15,7 @@ import {
 import { trimLabel } from '../trim-label.helper';
 import { getTickLines, reduceTicks } from './ticks.helper';
 import { roundedRect } from '../../common/shape.helper';
-import { isPlatformBrowser } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Orientation } from '../types/orientation.enum';
 import { TextAnchor } from '../types/text-anchor.enum';
 
@@ -112,7 +112,8 @@ import { TextAnchor } from '../types/text-anchor.enum';
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [CommonModule],
+  standalone: true
 })
 export class YAxisTicksComponent implements OnChanges, AfterViewInit {
   @Input() scale;

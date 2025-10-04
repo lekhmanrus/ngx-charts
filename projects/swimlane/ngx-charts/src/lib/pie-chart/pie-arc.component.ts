@@ -14,6 +14,7 @@ import { arc } from 'd3-shape';
 import { id } from '../utils/id';
 import { DataItem } from '../models/chart-data.model';
 import { BarOrientation } from '../common/types/bar-orientation.enum';
+import { SvgRadialGradientComponent } from '../common/svg-radial-gradient.component';
 
 @Component({
   selector: 'g[ngx-charts-pie-arc]',
@@ -43,7 +44,8 @@ import { BarOrientation } from '../common/types/bar-orientation.enum';
     </svg:g>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [SvgRadialGradientComponent],
+  standalone: true
 })
 export class PieArcComponent implements OnChanges {
   @Input() fill: string;

@@ -20,8 +20,15 @@ import {
   calculateViewDimensions,
   ScaleType,
   Orientation,
-  Color
+  Color,
+  ChartComponent,
+  XAxisComponent,
+  YAxisComponent,
+  LegendComponent,
+  TooltipArea,
+  CircleSeriesComponent
 } from 'projects/swimlane/ngx-charts/src/public-api';
+import { ComboSeriesVerticalComponent } from './combo-series-vertical.component';
 
 @Component({
   // tslint:disable-next-line: component-selector
@@ -29,7 +36,16 @@ import {
   templateUrl: './combo-chart.component.html',
   styleUrls: ['./combo-chart.component.scss'],
   encapsulation: ViewEncapsulation.None,
-  standalone: false
+  imports: [
+    ChartComponent,
+    XAxisComponent,
+    YAxisComponent,
+    ComboSeriesVerticalComponent,
+    LineSeriesComponent,
+    TooltipArea,
+    CircleSeriesComponent
+  ],
+  standalone: true
 })
 export class ComboChartComponent extends BaseChartComponent {
   @Input() curve: any = curveLinear;

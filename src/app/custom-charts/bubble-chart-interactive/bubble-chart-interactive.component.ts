@@ -20,9 +20,13 @@ import {
   ColorHelper,
   BaseChartComponent,
   calculateViewDimensions,
-  ScaleType
+  ScaleType,
+  ChartComponent,
+  XAxisComponent,
+  YAxisComponent
 } from 'projects/swimlane/ngx-charts/src/public-api';
 import { isPlatformServer } from '@angular/common';
+import { BubbleSeriesInteractiveComponent } from './bubble-series-interactive.component';
 
 @Component({
   // tslint:disable-next-line: component-selector
@@ -158,7 +162,8 @@ import { isPlatformServer } from '@angular/common';
       ])
     ])
   ],
-  standalone: false
+  imports: [ChartComponent, XAxisComponent, YAxisComponent, BubbleSeriesInteractiveComponent],
+  standalone: true
 })
 export class BubbleChartInteractiveComponent extends BaseChartComponent {
   @Input() showGridLines: boolean = true;

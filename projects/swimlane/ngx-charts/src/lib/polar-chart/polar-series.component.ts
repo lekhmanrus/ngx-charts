@@ -18,6 +18,10 @@ import { PlacementTypes } from '../common/tooltip/position';
 import { StyleTypes } from '../common/tooltip/style.type';
 import { BarOrientation } from '../common/types/bar-orientation.enum';
 import { ScaleType } from '../common/types/scale-type.enum';
+import { SvgRadialGradientComponent } from '../common/svg-radial-gradient.component';
+import { LineComponent } from '../line-chart/line.component';
+import { CircleComponent } from '../common/circle.component';
+import { TooltipDirective } from '../common/tooltip/tooltip.directive';
 
 interface PolarChartCircle {
   color: string;
@@ -79,7 +83,8 @@ interface PolarChartCircle {
     </svg:g>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [SvgRadialGradientComponent, LineComponent, CircleComponent, TooltipDirective],
+  standalone: true
 })
 export class PolarSeriesComponent implements OnChanges {
   @Input() name;

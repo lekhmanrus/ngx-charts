@@ -17,6 +17,7 @@ import { PlacementTypes } from './tooltip/position';
 import { StyleTypes } from './tooltip/style.type';
 import { ViewDimensions } from './types/view-dimension.interface';
 import { ScaleType } from './types/scale-type.enum';
+import { TooltipDirective } from './tooltip/tooltip.directive';
 
 export interface Tooltip {
   color: string;
@@ -91,7 +92,8 @@ export interface Tooltip {
       ])
     ])
   ],
-  standalone: false
+  imports: [TooltipDirective],
+  standalone: true
 })
 export class TooltipArea {
   anchorOpacity: number = 0;

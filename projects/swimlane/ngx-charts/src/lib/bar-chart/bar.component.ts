@@ -15,6 +15,7 @@ import { id } from '../utils/id';
 import { DataItem } from '../models/chart-data.model';
 import { BarOrientation } from '../common/types/bar-orientation.enum';
 import { Gradient } from '../common/types/gradient.interface';
+import { SvgLinearGradientComponent } from '../common/svg-linear-gradient.component';
 
 @Component({
   selector: 'g[ngx-charts-bar]',
@@ -38,7 +39,8 @@ import { Gradient } from '../common/types/gradient.interface';
     />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [SvgLinearGradientComponent],
+  standalone: true
 })
 export class BarComponent implements OnChanges {
   @Input() fill: string;

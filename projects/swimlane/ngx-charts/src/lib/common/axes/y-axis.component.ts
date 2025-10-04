@@ -11,6 +11,7 @@ import {
 import { YAxisTicksComponent } from './y-axis-ticks.component';
 import { Orientation } from '../types/orientation.enum';
 import { ViewDimensions } from '../types/view-dimension.interface';
+import { AxisLabelComponent } from './axis-label.component';
 
 @Component({
   selector: 'g[ngx-charts-y-axis]',
@@ -50,7 +51,8 @@ import { ViewDimensions } from '../types/view-dimension.interface';
     </svg:g>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [AxisLabelComponent, YAxisTicksComponent],
+  standalone: true
 })
 export class YAxisComponent implements OnChanges {
   @Input() yScale;

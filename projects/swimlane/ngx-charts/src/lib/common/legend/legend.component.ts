@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { formatLabel } from '../label.helper';
 import { ColorHelper } from '../color.helper';
+import { LegendEntryComponent } from './legend-entry.component';
 
 export interface LegendEntry {
   color: string;
@@ -50,7 +51,8 @@ export interface LegendEntry {
   styleUrls: ['./legend.component.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [LegendEntryComponent],
+  standalone: true
 })
 export class LegendComponent implements OnChanges {
   @Input() data: string[];

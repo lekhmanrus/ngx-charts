@@ -8,6 +8,9 @@ import { Series } from '../models/chart-data.model';
 import { BarOrientation } from '../common/types/bar-orientation.enum';
 import { ScaleType } from '../common/types/scale-type.enum';
 import { Gradient } from '../common/types/gradient.interface';
+import { SvgLinearGradientComponent } from '../common/svg-linear-gradient.component';
+import { AreaComponent } from '../common/area.component';
+import { LineComponent } from './line.component';
 
 @Component({
   selector: 'g[ngx-charts-line-series]',
@@ -63,7 +66,8 @@ import { Gradient } from '../common/types/gradient.interface';
     </svg:g>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [SvgLinearGradientComponent, AreaComponent, LineComponent],
+  standalone: true
 })
 export class LineSeriesComponent implements OnChanges {
   @Input() data: Series;

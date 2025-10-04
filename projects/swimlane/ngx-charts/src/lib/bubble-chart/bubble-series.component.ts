@@ -19,6 +19,8 @@ import { PlacementTypes } from '../common/tooltip/position';
 import { StyleTypes } from '../common/tooltip/style.type';
 import { ScaleType } from '../common/types/scale-type.enum';
 import { isPlatformServer } from '@angular/common';
+import { CircleComponent } from '../common/circle.component';
+import { TooltipDirective } from '../common/tooltip/tooltip.directive';
 
 @Component({
   selector: 'g[ngx-charts-bubble-series]',
@@ -93,7 +95,8 @@ import { isPlatformServer } from '@angular/common';
       ])
     ])
   ],
-  standalone: false
+  imports: [CircleComponent, TooltipDirective],
+  standalone: true
 })
 export class BubbleSeriesComponent implements OnChanges, OnInit {
   @Input() data: BubbleChartSeries;

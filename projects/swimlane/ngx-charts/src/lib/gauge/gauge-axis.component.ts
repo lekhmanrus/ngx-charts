@@ -42,7 +42,7 @@ interface Ticks {
     </svg:g>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  standalone: true
 })
 export class GaugeAxisComponent implements OnChanges {
   @Input() bigSegments: number;

@@ -15,6 +15,8 @@ import { DataItem } from '../models/chart-data.model';
 import { LegendOptions, LegendPosition } from '../common/types/legend.model';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { ScaleType } from '../common/types/scale-type.enum';
+import { ChartComponent } from '../common/charts/chart.component';
+import { PieSeriesComponent } from './pie-series.component';
 
 @Component({
   selector: 'ngx-charts-pie-chart',
@@ -58,7 +60,8 @@ import { ScaleType } from '../common/types/scale-type.enum';
   styleUrls: ['../common/base-chart.component.scss', './pie-chart.component.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [ChartComponent, PieSeriesComponent],
+  standalone: true
 })
 export class PieChartComponent extends BaseChartComponent {
   @Input() labels: boolean = false;

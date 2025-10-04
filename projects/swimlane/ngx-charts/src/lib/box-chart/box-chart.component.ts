@@ -17,6 +17,10 @@ import { calculateViewDimensions } from '../common/view-dimensions.helper';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { LegendPosition, LegendOptions } from '../common/types/legend.model';
 import { ScaleType } from '../common/types/scale-type.enum';
+import { ChartComponent } from '../common/charts/chart.component';
+import { XAxisComponent } from '../common/axes/x-axis.component';
+import { YAxisComponent } from '../common/axes/y-axis.component';
+import { BoxSeriesComponent } from './box-series.component';
 
 @Component({
   selector: 'ngx-charts-box-chart',
@@ -81,7 +85,8 @@ import { ScaleType } from '../common/types/scale-type.enum';
   styleUrls: ['../common/base-chart.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  standalone: false
+  imports: [ChartComponent, XAxisComponent, YAxisComponent, BoxSeriesComponent],
+  standalone: true
 })
 export class BoxChartComponent extends BaseChartComponent {
   /** Show or hide the legend. */

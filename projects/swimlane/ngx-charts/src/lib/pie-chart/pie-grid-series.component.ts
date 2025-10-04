@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { pie } from 'd3-shape';
 import { PieGridData, PieGridDataItem } from '../models/chart-data.model';
+import { PieArcComponent } from './pie-arc.component';
 
 export interface PieArc {
   animate: boolean;
@@ -47,7 +48,8 @@ export interface PieArc {
     </svg:g>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [PieArcComponent],
+  standalone: true
 })
 export class PieGridSeriesComponent implements OnChanges {
   @Input() colors;

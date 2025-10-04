@@ -4,6 +4,7 @@ import { id } from '../utils/id';
 import { AreaChartSeries } from '../models/chart-data.model';
 import { BarOrientation } from './types/bar-orientation.enum';
 import { Gradient } from './types/gradient.interface';
+import { SvgLinearGradientComponent } from './svg-linear-gradient.component';
 
 @Component({
   selector: 'g[ngx-charts-area]',
@@ -21,7 +22,8 @@ import { Gradient } from './types/gradient.interface';
     <svg:path class="area" [attr.d]="areaPath" [attr.fill]="gradient ? gradientFill : fill" [style.opacity]="opacity" />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [SvgLinearGradientComponent],
+  standalone: true
 })
 export class AreaComponent implements OnChanges {
   @Input() data: AreaChartSeries;

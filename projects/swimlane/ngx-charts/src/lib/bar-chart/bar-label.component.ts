@@ -27,7 +27,7 @@ import { BarOrientation } from '../common/types/bar-orientation.enum';
   `,
   styleUrls: ['./bar-label.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  standalone: true
 })
 export class BarLabelComponent implements OnChanges {
   @Input() value;

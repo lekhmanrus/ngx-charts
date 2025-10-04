@@ -9,8 +9,8 @@ import { PieGridSeriesComponent } from './pie-grid-series.component';
 import { PieSeriesComponent } from './pie-series.component';
 
 @NgModule({
-  imports: [ChartCommonModule],
-  declarations: [
+  imports: [
+    ChartCommonModule,
     AdvancedPieChartComponent,
     PieLabelComponent,
     PieArcComponent,

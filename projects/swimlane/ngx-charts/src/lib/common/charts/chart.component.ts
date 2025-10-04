@@ -10,6 +10,8 @@ import {
 import { TooltipService } from '../tooltip/tooltip.service';
 import { LegendOptions, LegendType, LegendPosition } from '../types/legend.model';
 import { ScaleType } from '../types/scale-type.enum';
+import { LegendComponent } from '../legend/legend.component';
+import { ScaleLegendComponent } from '../legend/scale-legend.component';
 
 @Component({
   providers: [TooltipService],
@@ -49,7 +51,8 @@ import { ScaleType } from '../types/scale-type.enum';
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [LegendComponent, ScaleLegendComponent],
+  standalone: true
 })
 export class ChartComponent implements OnChanges {
   @Input() view: [number, number];

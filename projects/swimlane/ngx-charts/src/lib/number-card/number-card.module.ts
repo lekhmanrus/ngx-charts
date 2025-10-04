@@ -5,8 +5,7 @@ import { CardSeriesComponent } from './card-series.component';
 import { NumberCardComponent } from './number-card.component';
 
 @NgModule({
-  imports: [ChartCommonModule],
-  declarations: [CardComponent, CardSeriesComponent, NumberCardComponent],
+  imports: [ChartCommonModule, CardComponent, CardSeriesComponent, NumberCardComponent],
   exports: [CardComponent, CardSeriesComponent, NumberCardComponent]
 })
 export class NumberCardModule {}

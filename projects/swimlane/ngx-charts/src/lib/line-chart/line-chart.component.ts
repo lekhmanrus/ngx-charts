@@ -23,6 +23,13 @@ import { LegendOptions, LegendPosition } from '../common/types/legend.model';
 import { ScaleType } from '../common/types/scale-type.enum';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { isPlatformServer } from '@angular/common';
+import { ChartComponent } from '../common/charts/chart.component';
+import { XAxisComponent } from '../common/axes/x-axis.component';
+import { YAxisComponent } from '../common/axes/y-axis.component';
+import { LineSeriesComponent } from './line-series.component';
+import { CircleSeriesComponent } from '../common/circle-series.component';
+import { TooltipArea } from '../common/tooltip-area.component';
+import { Timeline } from '../common/timeline/timeline.component';
 
 @Component({
   selector: 'ngx-charts-line-chart',
@@ -214,7 +221,16 @@ import { isPlatformServer } from '@angular/common';
       ])
     ])
   ],
-  standalone: false
+  imports: [
+    ChartComponent,
+    LineSeriesComponent,
+    TooltipArea,
+    CircleSeriesComponent,
+    Timeline,
+    XAxisComponent,
+    YAxisComponent
+  ],
+  standalone: true
 })
 export class LineChartComponent extends BaseChartComponent implements OnInit {
   @Input() legend: boolean;

@@ -5,8 +5,7 @@ import { HeatCellSeriesComponent } from './heat-map-cell-series.component';
 import { HeatMapComponent } from './heat-map.component';
 
 @NgModule({
-  imports: [ChartCommonModule],
-  declarations: [HeatMapCellComponent, HeatCellSeriesComponent, HeatMapComponent],
+  imports: [ChartCommonModule, HeatMapCellComponent, HeatCellSeriesComponent, HeatMapComponent],
   exports: [HeatMapCellComponent, HeatCellSeriesComponent, HeatMapComponent]
 })
 export class HeatMapModule {}

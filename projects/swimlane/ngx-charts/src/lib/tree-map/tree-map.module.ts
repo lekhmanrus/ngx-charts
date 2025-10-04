@@ -5,8 +5,7 @@ import { TreeMapCellSeriesComponent } from './tree-map-cell-series.component';
 import { TreeMapComponent } from './tree-map.component';
 
 @NgModule({
-  imports: [ChartCommonModule],
-  declarations: [TreeMapCellComponent, TreeMapCellSeriesComponent, TreeMapComponent],
+  imports: [ChartCommonModule, TreeMapCellComponent, TreeMapCellSeriesComponent, TreeMapComponent],
   exports: [TreeMapCellComponent, TreeMapCellSeriesComponent, TreeMapComponent]
 })
 export class TreeMapModule {}

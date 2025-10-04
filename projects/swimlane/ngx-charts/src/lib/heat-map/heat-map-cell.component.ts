@@ -14,6 +14,7 @@ import { Transition } from 'd3-transition';
 import { BarOrientation } from '../common/types/bar-orientation.enum';
 import { Gradient } from '../common/types/gradient.interface';
 import { id } from '../utils/id';
+import { SvgLinearGradientComponent } from '../common/svg-linear-gradient.component';
 
 @Component({
   selector: 'g[ngx-charts-heat-map-cell]',
@@ -40,7 +41,8 @@ import { id } from '../utils/id';
     </svg:g>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [SvgLinearGradientComponent],
+  standalone: true
 })
 export class HeatMapCellComponent implements OnChanges {
   @Input() fill: string;

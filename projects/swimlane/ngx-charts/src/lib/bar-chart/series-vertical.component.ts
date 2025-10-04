@@ -22,6 +22,9 @@ import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { BarOrientation } from '../common/types/bar-orientation.enum';
 import { ScaleType } from '../common/types/scale-type.enum';
 import { isPlatformServer } from '@angular/common';
+import { BarLabelComponent } from './bar-label.component';
+import { BarComponent } from './bar.component';
+import { TooltipDirective } from '../common/tooltip/tooltip.directive';
 
 @Component({
   selector: 'g[ngx-charts-series-vertical]',
@@ -123,7 +126,8 @@ import { isPlatformServer } from '@angular/common';
       ])
     ])
   ],
-  standalone: false
+  imports: [BarComponent, BarLabelComponent, TooltipDirective],
+  standalone: true
 })
 export class SeriesVerticalComponent implements OnChanges {
   @Input() dims: ViewDimensions;

@@ -18,6 +18,10 @@ import { LegendOptions, LegendPosition } from '../common/types/legend.model';
 import { ScaleType } from '../common/types/scale-type.enum';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { select } from 'd3-selection';
+import { ChartComponent } from '../common/charts/chart.component';
+import { XAxisComponent } from '../common/axes/x-axis.component';
+import { YAxisComponent } from '../common/axes/y-axis.component';
+import { SeriesVerticalComponent } from './series-vertical.component';
 
 @Component({
   selector: 'ngx-charts-bar-vertical',
@@ -97,7 +101,8 @@ import { select } from 'd3-selection';
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['../common/base-chart.component.scss'],
   encapsulation: ViewEncapsulation.None,
-  standalone: false
+  imports: [ChartComponent, SeriesVerticalComponent, XAxisComponent, YAxisComponent],
+  standalone: true
 })
 export class BarVerticalComponent extends BaseChartComponent {
   @Input() legend = false;

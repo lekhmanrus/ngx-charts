@@ -11,6 +11,7 @@ import { invertColor } from '../utils/color-utils';
 import { GridItem, GridData } from '../common/grid-layout.helper';
 import { ColorHelper } from '../common/color.helper';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
+import { CardComponent } from './card.component';
 
 export interface CardModel extends GridItem {
   color: string;
@@ -56,7 +57,8 @@ export interface CardModel extends GridItem {
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [CardComponent],
+  standalone: true
 })
 export class CardSeriesComponent implements OnChanges {
   @Input() data: CardModel[];
@@ -78,7 +80,7 @@ export class CardSeriesComponent implements OnChanges {
   emptySlots: any[];
   medianSize: number;
 
-  ngOnChanges(changes: SimpleChanges): void {
+  ngOnChanges(_changes: SimpleChanges): void {
     this.update();
   }
 

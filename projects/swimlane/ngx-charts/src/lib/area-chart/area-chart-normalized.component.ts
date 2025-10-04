@@ -19,10 +19,16 @@ import { BaseChartComponent } from '../common/base-chart.component';
 import { id } from '../utils/id';
 import { getUniqueXDomainValues, getScaleType } from '../common/domain.helper';
 import { Series } from '../models/chart-data.model';
-import { SeriesType } from '../common/circle-series.component';
+import { CircleSeriesComponent, SeriesType } from '../common/circle-series.component';
 import { LegendOptions, LegendPosition } from '../common/types/legend.model';
 import { ScaleType } from '../common/types/scale-type.enum';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
+import { Timeline } from '../common/timeline/timeline.component';
+import { AreaSeriesComponent } from './area-series.component';
+import { TooltipArea } from '../common/tooltip-area.component';
+import { XAxisComponent } from '../common/axes/x-axis.component';
+import { YAxisComponent } from '../common/axes/y-axis.component';
+import { ChartComponent } from '../common/charts/chart.component';
 
 @Component({
   selector: 'ngx-charts-area-chart-normalized',
@@ -173,7 +179,16 @@ import { ViewDimensions } from '../common/types/view-dimension.interface';
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['../common/base-chart.component.scss'],
   encapsulation: ViewEncapsulation.None,
-  standalone: false
+  imports: [
+    AreaSeriesComponent,
+    ChartComponent,
+    CircleSeriesComponent,
+    Timeline,
+    TooltipArea,
+    XAxisComponent,
+    YAxisComponent
+  ],
+  standalone: true
 })
 export class AreaChartNormalizedComponent extends BaseChartComponent {
   @Input() legend = false;

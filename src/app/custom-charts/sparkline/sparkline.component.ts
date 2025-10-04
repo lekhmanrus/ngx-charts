@@ -8,7 +8,9 @@ import {
   ViewDimensions,
   ColorHelper,
   calculateViewDimensions,
-  ScaleType
+  ScaleType,
+  LineSeriesComponent,
+  ChartComponent
 } from 'projects/swimlane/ngx-charts/src/public-api';
 
 @Component({
@@ -39,7 +41,8 @@ import {
   styleUrls: ['../../../../projects/swimlane/ngx-charts/src/lib/common/base-chart.component.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [ChartComponent, LineSeriesComponent],
+  standalone: true
 })
 export class SparklineComponent extends BaseChartComponent {
   @Input() autoScale = false;

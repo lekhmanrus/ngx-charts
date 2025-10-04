@@ -54,7 +54,7 @@ import { isPlatformServer } from '@angular/common';
       ])
     ])
   ],
-  standalone: false
+  standalone: true
 })
 export class LineComponent implements OnChanges, OnInit {
   @Input() path: string;

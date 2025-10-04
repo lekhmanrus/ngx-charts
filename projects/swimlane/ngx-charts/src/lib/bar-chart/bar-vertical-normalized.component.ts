@@ -21,6 +21,10 @@ import { BarChartType } from './types/bar-chart-type.enum';
 import { LegendOptions, LegendPosition } from '../common/types/legend.model';
 import { ScaleType } from '../common/types/scale-type.enum';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
+import { ChartComponent } from '../common/charts/chart.component';
+import { XAxisComponent } from '../common/axes/x-axis.component';
+import { YAxisComponent } from '../common/axes/y-axis.component';
+import { SeriesVerticalComponent } from './series-vertical.component';
 
 @Component({
   selector: 'ngx-charts-bar-vertical-normalized',
@@ -139,7 +143,8 @@ import { ViewDimensions } from '../common/types/view-dimension.interface';
       ])
     ])
   ],
-  standalone: false
+  imports: [ChartComponent, SeriesVerticalComponent, XAxisComponent, YAxisComponent],
+  standalone: true
 })
 export class BarVerticalNormalizedComponent extends BaseChartComponent {
   @Input() legend: boolean = false;

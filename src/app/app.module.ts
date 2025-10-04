@@ -24,15 +24,13 @@ import { BubbleChartInteractiveModule } from './custom-charts/bubble-chart-inter
     BrowserAnimationsModule,
     FormsModule,
     NgxUIModule,
-    BubbleChartInteractiveModule
-  ],
-  declarations: [
-    AppComponent,
+    BubbleChartInteractiveModule,
     SparklineComponent,
     TimelineFilterBarChartComponent,
     ComboChartComponent,
     ComboSeriesVerticalComponent
   ],
+  declarations: [AppComponent],
   bootstrap: [AppComponent]
 })
 export class AppModule {}

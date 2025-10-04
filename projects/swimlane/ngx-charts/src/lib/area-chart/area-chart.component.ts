@@ -24,6 +24,13 @@ import { LegendOptions, LegendPosition } from '../common/types/legend.model';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { ScaleType } from '../common/types/scale-type.enum';
 import { select } from 'd3-selection';
+import { AreaSeriesComponent } from './area-series.component';
+import { Timeline } from '../common/timeline/timeline.component';
+import { CircleSeriesComponent } from '../common/circle-series.component';
+import { TooltipArea } from '../common/tooltip-area.component';
+import { XAxisComponent } from '../common/axes/x-axis.component';
+import { YAxisComponent } from '../common/axes/y-axis.component';
+import { ChartComponent } from '../common/charts/chart.component';
 
 @Component({
   selector: 'ngx-charts-area-chart',
@@ -176,7 +183,16 @@ import { select } from 'd3-selection';
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['../common/base-chart.component.scss'],
   encapsulation: ViewEncapsulation.None,
-  standalone: false
+  imports: [
+    AreaSeriesComponent,
+    ChartComponent,
+    CircleSeriesComponent,
+    Timeline,
+    TooltipArea,
+    XAxisComponent,
+    YAxisComponent
+  ],
+  standalone: true
 })
 export class AreaChartComponent extends BaseChartComponent {
   @Input() legend: boolean = false;

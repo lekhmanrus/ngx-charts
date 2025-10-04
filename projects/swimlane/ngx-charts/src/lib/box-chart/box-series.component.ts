@@ -19,6 +19,8 @@ import { StyleTypes } from '../common/tooltip/style.type';
 import { PlacementTypes } from '../common/tooltip/position';
 import { ScaleType } from '../common/types/scale-type.enum';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
+import { BoxComponent } from './box.component';
+import { TooltipDirective } from '../common/tooltip/tooltip.directive';
 
 @Component({
   selector: 'g[ngx-charts-box-series]',
@@ -64,7 +66,8 @@ import { ViewDimensions } from '../common/types/view-dimension.interface';
       ])
     ])
   ],
-  standalone: false
+  imports: [BoxComponent, TooltipDirective],
+  standalone: true
 })
 export class BoxSeriesComponent implements OnChanges {
   @Input() dims: ViewDimensions;

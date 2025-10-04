@@ -14,8 +14,8 @@ import { SeriesVerticalComponent } from './series-vertical.component';
 import { BarLabelComponent } from './bar-label.component';
 
 @NgModule({
-  imports: [ChartCommonModule],
-  declarations: [
+  imports: [
+    ChartCommonModule,
     BarComponent,
     BarHorizontalComponent,
     BarHorizontal2DComponent,

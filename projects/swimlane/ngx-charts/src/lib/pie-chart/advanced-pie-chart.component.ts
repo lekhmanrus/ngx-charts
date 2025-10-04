@@ -15,6 +15,9 @@ import { BaseChartComponent } from '../common/base-chart.component';
 import { DataItem } from '../models/chart-data.model';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { ScaleType } from '../common/types/scale-type.enum';
+import { ChartComponent } from '../common/charts/chart.component';
+import { PieSeriesComponent } from './pie-series.component';
+import { AdvancedLegendComponent } from '../common/legend/advanced-legend.component';
 
 @Component({
   selector: 'ngx-charts-advanced-pie-chart',
@@ -63,7 +66,8 @@ import { ScaleType } from '../common/types/scale-type.enum';
   styleUrls: ['../common/base-chart.component.scss', './advanced-pie-chart.component.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [ChartComponent, PieSeriesComponent, AdvancedLegendComponent],
+  standalone: true
 })
 export class AdvancedPieChartComponent extends BaseChartComponent {
   @Input() gradient: boolean;

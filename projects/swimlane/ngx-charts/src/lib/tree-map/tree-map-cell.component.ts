@@ -7,6 +7,8 @@ import { id } from '../utils/id';
 import { DataItem } from '../models/chart-data.model';
 import { Gradient } from '../common/types/gradient.interface';
 import { BarOrientation } from '../common/types/bar-orientation.enum';
+import { SvgLinearGradientComponent } from '../common/svg-linear-gradient.component';
+import { CountUpDirective } from '../common/count/count.directive';
 
 @Component({
   selector: 'g[ngx-charts-tree-map-cell]',
@@ -58,7 +60,8 @@ import { BarOrientation } from '../common/types/bar-orientation.enum';
     </svg:g>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [SvgLinearGradientComponent, CountUpDirective],
+  standalone: true
 })
 export class TreeMapCellComponent implements OnChanges {
   @Input() data: DataItem;

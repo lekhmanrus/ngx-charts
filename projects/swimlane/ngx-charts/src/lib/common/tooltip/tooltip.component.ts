@@ -17,7 +17,7 @@ import { throttleable } from '../../utils/throttle';
 import { PositionHelper, PlacementTypes } from './position';
 
 import { StyleTypes } from './style.type';
-import { isPlatformBrowser } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'ngx-tooltip-content',
@@ -38,7 +38,8 @@ import { isPlatformBrowser } from '@angular/common';
   `,
   encapsulation: ViewEncapsulation.None,
   styleUrls: ['./tooltip.component.scss'],
-  standalone: false
+  imports: [CommonModule],
+  standalone: true
 })
 export class TooltipContentComponent implements AfterViewInit {
   @Input() host: ElementRef;

@@ -6,8 +6,7 @@ import { PieChartModule } from '../pie-chart/pie-chart.module';
 import { LineChartModule } from '../line-chart/line-chart.module';
 
 @NgModule({
-  imports: [ChartCommonModule, PieChartModule, LineChartModule],
-  declarations: [PolarChartComponent, PolarSeriesComponent],
+  imports: [ChartCommonModule, PieChartModule, LineChartModule, PolarChartComponent, PolarSeriesComponent],
   exports: [PolarChartComponent, PolarSeriesComponent]
 })
 export class PolarChartModule {}

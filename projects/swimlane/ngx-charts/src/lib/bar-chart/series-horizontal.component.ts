@@ -11,6 +11,9 @@ import { D0Types } from './types/d0-type.enum';
 import { ViewDimensions } from '../common/types/view-dimension.interface';
 import { BarOrientation } from '../common/types/bar-orientation.enum';
 import { ScaleType } from '../common/types/scale-type.enum';
+import { BarComponent } from './bar.component';
+import { BarLabelComponent } from './bar-label.component';
+import { TooltipDirective } from '../common/tooltip/tooltip.directive';
 
 @Component({
   selector: 'g[ngx-charts-series-horizontal]',
@@ -74,7 +77,8 @@ import { ScaleType } from '../common/types/scale-type.enum';
       ])
     ])
   ],
-  standalone: false
+  imports: [BarComponent, BarLabelComponent, TooltipDirective],
+  standalone: true
 })
 export class SeriesHorizontal implements OnChanges {
   @Input() dims: ViewDimensions;

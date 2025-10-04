@@ -11,7 +11,7 @@ import { Component, Input, Output, ChangeDetectionStrategy, HostListener, EventE
     </span>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  standalone: true
 })
 export class LegendEntryComponent {
   @Input() color: string;
